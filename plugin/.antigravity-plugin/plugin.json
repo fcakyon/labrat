@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "labrat",
   "displayName": "Lab Rat",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Lab Rat: catch AI mistakes before they cost weeks of compute. Reproduce papers from arxiv. Debug runs evidence-first. Compare experiments at the right epoch. Launch with discipline.",
   "author": {
     "name": "Fatih Cagatay Akyon"
