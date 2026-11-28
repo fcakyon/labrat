@@ -16,7 +16,7 @@ Lab Rat teaches your AI coding agent to work like a careful ML researcher: repro
   <a href="#install">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg" />
-      <img src="assets/tools-light.svg" alt="Works in Claude Code, Codex, Cursor and Gemini CLI" width="454" height="24" />
+      <img src="assets/tools-light.svg" alt="Works in Claude Code, Codex, Cursor and Antigravity CLI" width="498" height="24" />
     </picture>
   </a>
 </p>
@@ -77,14 +77,13 @@ Then start `cursor-agent`, enter `/plugin` and install Lab Rat. To update, run `
 </details>
 
 <details>
-<summary><b>Gemini CLI</b></summary>
+<summary><b>Antigravity CLI</b></summary>
 
 ```sh
-git clone https://github.com/fcakyon/labrat ~/.labrat
-gemini extensions link ~/.labrat/plugin
+agy plugin install https://github.com/fcakyon/labrat/tree/main/plugin
 ```
 
-Update with `git -C ~/.labrat pull`.
+Re-run the same command to update. Plugins installed through `agy` also sync to the Antigravity App.
 
 </details>
 
@@ -105,19 +104,19 @@ The skills teach the method, not a script, so the agent writes code for your set
 
 A skill starts when you describe its task, or run it as `/labrat:<skill>`.
 
-| Say | Skill |
-| --- | --- |
-| "find related papers on X", "find gaps in the literature on X" | [literature-research](plugin/skills/literature-research/SKILL.md) |
-| `/labrat:reproduce arxiv 2508.12345` | [reproduce](plugin/skills/reproduce/SKILL.md), from the paper to replication runs |
-| "design an ablation study" | [experiment-design](plugin/skills/experiment-design/SKILL.md) |
-| "launch the new training run" | [launch](plugin/skills/launch/SKILL.md), with a pre-flight checklist |
-| "why is my loss diverging?" | [debug](plugin/skills/debug/SKILL.md), evidence before fixes |
-| "compare run alpha to baseline" | [compare](plugin/skills/compare/SKILL.md), at the same epoch |
-| "analyze dataset bias" | [dataset-curation](plugin/skills/dataset-curation/SKILL.md) |
-| "check my numbers match the code", "verify my BibTeX", "prepare code for release" | [paper-check](plugin/skills/paper-check/SKILL.md) |
-| "review my methods section", "set up LaTeX for CVPR" | [paper-write](plugin/skills/paper-write/SKILL.md) |
-| "what will reviewers ask?", "pick my strongest ablations" | [rebuttal](plugin/skills/rebuttal/SKILL.md) |
-| `/labrat:setup` | [setup](plugin/skills/setup/SKILL.md) |
+| Say                                                                               | Skill                                                                             |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| "find related papers on X", "find gaps in the literature on X"                    | [literature-research](plugin/skills/literature-research/SKILL.md)                 |
+| `/labrat:reproduce arxiv 2508.12345`                                              | [reproduce](plugin/skills/reproduce/SKILL.md), from the paper to replication runs |
+| "design an ablation study"                                                        | [experiment-design](plugin/skills/experiment-design/SKILL.md)                     |
+| "launch the new training run"                                                     | [launch](plugin/skills/launch/SKILL.md), with a pre-flight checklist              |
+| "why is my loss diverging?"                                                       | [debug](plugin/skills/debug/SKILL.md), evidence before fixes                      |
+| "compare run alpha to baseline"                                                   | [compare](plugin/skills/compare/SKILL.md), at the same epoch                      |
+| "analyze dataset bias"                                                            | [dataset-curation](plugin/skills/dataset-curation/SKILL.md)                       |
+| "check my numbers match the code", "verify my BibTeX", "prepare code for release" | [paper-check](plugin/skills/paper-check/SKILL.md)                                 |
+| "review my methods section", "set up LaTeX for CVPR"                              | [paper-write](plugin/skills/paper-write/SKILL.md)                                 |
+| "what will reviewers ask?", "pick my strongest ablations"                         | [rebuttal](plugin/skills/rebuttal/SKILL.md)                                       |
+| `/labrat:setup`                                                                   | [setup](plugin/skills/setup/SKILL.md)                                             |
 
 In Claude Code, a fresh-context research peer [hook](plugin/hooks/claude-hooks.json) checks each conclusion against the actual artifacts and sends you to the matching skill, like the launch checklist before a run.
 

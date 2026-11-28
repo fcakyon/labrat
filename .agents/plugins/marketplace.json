@@ -1,0 +1,20 @@
+{
+  "name": "labrat",
+  "interface": {
+    "displayName": "Lab Rat"
+  },
+  "plugins": [
+    {
+      "name": "labrat",
+      "source": {
+        "source": "local",
+        "path": "./plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "productivity"
+    }
+  ]
+}
