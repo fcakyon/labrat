@@ -5,6 +5,11 @@
   </picture>
 </p>
 
+<p align="center">
+  <a href="https://github.com/fcakyon/labrat/blob/traffic-data/history.json"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ffcakyon%2Flabrat%2Ftraffic-data%2Fclones.json&cacheSeconds=3600" alt="Downloads" /></a>
+  <a href="https://github.com/fcakyon/labrat/blob/traffic-data/history.json"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ffcakyon%2Flabrat%2Ftraffic-data%2Fviews.json&cacheSeconds=3600" alt="Views" /></a>
+</p>
+
 Lab Rat teaches your AI coding agent to work like a careful ML researcher: reproduce papers, launch and compare runs at the same epoch, and check every claim before it costs you weeks of compute.
 
 <p align="center">
