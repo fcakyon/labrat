@@ -16,7 +16,7 @@ version = json.loads((repo / "plugin/.claude-plugin/plugin.json").read_text())["
 for rel in [
     "plugin/.codex-plugin/plugin.json",
     "plugin/.cursor-plugin/plugin.json",
-    "plugin/gemini-extension.json",
+    "plugin/.antigravity-plugin/plugin.json",
     ".claude-plugin/marketplace.json",
     ".cursor-plugin/marketplace.json",
 ]:

@@ -1,0 +1,65 @@
+name: Validate Plugins
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugin/**"
+      - ".claude-plugin/**"
+      - ".cursor-plugin/**"
+      - ".agents/**"
+      - ".github/scripts/**"
+      - ".github/workflows/validate-plugins.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "plugin/**"
+      - ".claude-plugin/**"
+      - ".cursor-plugin/**"
+      - ".agents/**"
+      - ".github/scripts/**"
+      - ".github/workflows/validate-plugins.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - uses: astral-sh/setup-uv@v7
+
+      - name: Install Python dependencies
+        run: |
+          uv venv
+          uv pip install pyyaml
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Install Antigravity CLI
+        run: |
+          curl -fsSL https://antigravity.google/cli/install.sh -o "$RUNNER_TEMP/install-agy.sh"
+          bash "$RUNNER_TEMP/install-agy.sh" --dir "$RUNNER_TEMP/agy-bin"
+          echo "$RUNNER_TEMP/agy-bin" >> "$GITHUB_PATH"
+
+      - name: Install Claude Code and Codex CLIs
+        run: npm install -g @anthropic-ai/claude-code@2.1.330 @openai/codex@0.171.0
+
+      - name: Validate plugin, skill, and marketplace formats
+        run: python .github/scripts/validate_plugins.py
+
+      - name: Validate with Claude Code, Codex, and Antigravity CLIs
+        run: python .github/scripts/validate_providers.py
+
+      - name: Verify manifest versions stay in sync
+        run: |
+          bash .github/scripts/sync-versions.sh
+          git diff --exit-code
