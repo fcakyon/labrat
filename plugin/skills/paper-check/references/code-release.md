@@ -99,6 +99,7 @@ Before publishing:
 3. Run quick start commands
 4. Rerun check 6 (Eval integrity) from [SKILL.md](../SKILL.md) on the fresh clone
 5. Check that no sensitive information is in git history
+6. Diff every number in the README and model cards against the paper tables
 
 ## Output Format
 
