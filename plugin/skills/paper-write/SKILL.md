@@ -16,11 +16,12 @@ For CVPR papers, use the concise guidance, runnable plot templates and copyable 
 
 ## Writing Process
 
-1. **Read first.** Always read the existing section before writing.
+1. **Read first.** Always read the existing section before writing. Before planning a submission, read the venue's official dates page, author guidelines and reviewer checklist, because they fix the deadlines and the statements the paper must contain. Check the dual-submission window before targeting a workshop.
 2. **Identify the claim.** What is this paragraph trying to say?
 3. **Find the evidence.** Where in code/results does this come from?
 4. **Write the text.** State claim, present evidence, interpret.
 5. **Verify.** Re-read against source to catch any drift, then compile with the project pipeline from [references/latex.md](references/latex.md) Step 5 and fix any error before the next edit.
+6. **Fit the page budget.** Measure free space in the built PDF before cutting, and give each new float a fallback (totals in a sentence, the full table in the supplement).
 
 ## Section-Specific Guidance
 
@@ -35,11 +36,13 @@ For CVPR papers, use the concise guidance, runnable plot templates and copyable 
 
 Adapt this outline to the paper and venue rather than enforcing a fixed paragraph count.
 
-- Paragraph 1: Problem and why it matters (societal/practical motivation)
+- Paragraph 1: The research question and why it matters, with only a few lines of domain context. Move downstream applications to future work so the opening does not claim what was not tested.
 - Paragraph 2: Why existing approaches are insufficient (gap)
 - Paragraph 3: Your approach and why it addresses the gap
 - Paragraph 4: Contributions list (concrete, falsifiable claims)
 - Each contribution must map to a section that provides evidence
+- List a dataset as a contribution only when its public release by the camera-ready deadline is certain, since reviewers tie the claim to availability. Otherwise describe it fully in Experiments without claiming it.
+- After adding motivation, reread the title, abstract, first paragraph and closing sentence and confirm they still state the same finding.
 
 ### Related Work
 
@@ -57,17 +60,20 @@ Adapt this outline to the paper and venue rather than enforcing a fixed paragrap
 
 ### Experiments
 
-- Dataset: size, splits, preprocessing (cite or describe collection)
+- Dataset: source or cohort, inclusion and exclusion criteria, annotation protocol and annotator qualification, class counts, splits and preprocessing. State the unit (subjects vs examinations, images vs instances) and count repeat visits within the included set only.
+- Counts: generate them from the source labels with a script that writes to the same results store as the metrics, never type them.
+- Assets: cite every dataset, code base and pretrained model you use like a paper, with its license.
+- Human subjects and personal data: name the approving body and the consent or waiver (anonymized for review), and say what subject data was sent to any third-party service such as a closed API.
 - Metrics: define formally, explain why these metrics
-- Baselines: justify selection, ensure fair comparison
+- Baselines: justify selection, ensure fair comparison. Name a closed API model by the identifier and call date in the saved run records, not the provider's current documentation, which changes.
 - Results table: highlight best results within comparable settings, include std dev or CI if available
 - Ablations: one factor at a time, clearly show contribution of each component
 
 ### Conclusion
 
 - Summarize contributions (not the entire paper)
-- State limitations honestly
-- Future work: specific and feasible, not vague
+- State limitations honestly, then future work and negative societal impact, and end with the take-home sentence
+- Future work: specific and feasible, not vague. Name each downstream application here, say plainly that it was not tested and why the reported metric does not measure it.
 
 ## Notation Consistency Protocol
 
@@ -130,5 +136,8 @@ When writing paper text:
 
 - Provide LaTeX-ready output that matches the paper's existing style
 - Include comments for any claim that needs verification: `% TODO: verify this number`
+- Define identifying phrases (institution, ethics body, annotator credentials, tools tied to an employer) once as macros behind an anonymity switch with neutral review-mode text, never inside generated files. Annotator credentials and small institutions can identify authors.
+- Reserve space for a pending fact, such as the ethics approval, with a clearly marked placeholder macro of the expected final length
+- Update the AI usage statement whenever tool use expands, for example to literature search, translation or data auditing
 - Flag any notation inconsistencies found during writing
 - Suggest specific improvements with before/after comparisons

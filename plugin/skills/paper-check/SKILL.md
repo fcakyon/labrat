@@ -3,15 +3,16 @@ name: paper-check
 description: >
   Check a paper against its code, results and citations before submission
   (numbers, terms, code vs paper, formulas vs code, BibTeX and cited claims
-  via DBLP and Crossref, eval integrity), and prepare its code for
-  open-source release. Use when the user says "verify claims" / "verify
-  paper against code", "check numbers" / "do the numbers match" / "are my
-  numbers right", "formula vs code", "audit my paper", "cross-check claims
-  or results", "paper consistency check", "check citations", "verify
-  BibTeX", "publish code" / "open source release" / "code release",
-  "structure a research repository for publication", "create reproducible
-  research artifacts", "reproducibility checklist for a code release", or
-  "prepare for publication".
+  via DBLP and Crossref, eval integrity, reviewer checklist and anonymity),
+  and prepare its code for open-source release. Use when the user says
+  "verify claims" / "verify paper against code", "check numbers" / "do the
+  numbers match" / "are my numbers right", "formula vs code", "audit my
+  paper", "cross-check claims or results", "paper consistency check",
+  "check citations", "verify BibTeX", "publish code" / "open source
+  release" / "code release", "structure a research repository for
+  publication", "create reproducible research artifacts", "reproducibility
+  checklist for a code release", "reviewer checklist", "check anonymity",
+  "ethics statement", or "prepare for publication".
 ---
 
 # Paper Check
@@ -27,12 +28,13 @@ For a code release request, follow [references/code-release.md](references/code-
 3. Find .bib files for citation checking
 4. Locate result files (JSON, CSV, logs), configs, evaluation scripts and training logs
 5. Identify the key code modules referenced by the paper's methods
+6. Find the built anonymous and named PDFs and the venue's reviewer guidelines
 
-When you run the checks yourself, read the full paper, or the sections the user names. When you hand checks to subagents, pass them the file paths from items 1-5 instead.
+When you run the checks yourself, read the full paper, or the sections the user names. When you hand checks to subagents, pass them the file paths from items 1-6 instead.
 
-## Step 2: Run the Six Checks
+## Step 2: Run the Seven Checks
 
-Run all six checks by default. When the user names specific checks (for example only citations or BibTeX), run only those, and only the Step 1 items they need (check 5 needs just the .bib files and the `\cite` sites).
+Run all seven checks by default. When the user names specific checks (for example only citations or BibTeX), run only those, and only the Step 1 items they need (check 5 needs just the .bib files and the `\cite` sites).
 
 The checks are independent. If the harness supports subagents, they can run in parallel, one check each. Each check returns a structured list of findings.
 
@@ -53,6 +55,7 @@ Common numerical errors:
 - Stale numbers from earlier experiments not updated after re-runs
 - Percentage vs absolute confusion
 - Off-by-one in dataset counts (headers counted, or not)
+- Hand-typed cohort counts, a unit that differs from the text (subjects vs examinations, images vs instances), or repeat-visit counts taken from the full set instead of the included set
 
 ### 2. Terms
 
@@ -75,6 +78,7 @@ For each method or algorithm described in the paper:
    - Architecture descriptions match model code
    - Loss functions in equations match loss code
    - Training procedures match training scripts
+   - Closed API model identifiers and call dates match the saved run records
 
 Common mismatches:
 - Paper describes an idealized version, code has edge cases not mentioned
@@ -97,7 +101,7 @@ For each equation in the paper:
 
 ### 5. Citations
 
-Read the .bib file(s). Search the .tex files for citation patterns (`\cite{...}`, `\citep{...}`, `\citet{...}`) to find where each entry is used. Check every entry. For a quick pass, spot-check the 5 most important citations.
+Read the .bib file(s). Search the .tex files for citation patterns (`\cite{...}`, `\citep{...}`, `\citet{...}`) to find where each entry is used. Check every entry and every citing sentence, not just that the cited paper exists.
 
 1. Extract the claim and the cited paper key.
 
@@ -110,10 +114,10 @@ Read the .bib file(s). Search the .tex files for citation patterns (`\cite{...}`
 
    Flag any discrepancy with the corrected value.
 
-3. For cited claims with specific numbers:
-   - Locate the exact table, figure or text in the cited paper
-   - Verify the number matches what the citing paper states
-   - If the claim cannot be verified, or the cited paper does not make the claim at all, suggest qualitative language instead
+3. For each citing sentence, quote the passage of the cited source that supports it:
+   - Locate the exact table, figure or text, and check that any number matches
+   - Watch for a population narrower or wider than the source ("adults" vs "population"), a renamed term described backwards, a reason the source does not give, a guideline edition that lacks the wording, and a rule known only secondhand
+   - If no passage supports the sentence, drop it or soften it to qualitative language
 
 ### 6. Eval Integrity
 
@@ -124,13 +128,23 @@ Read the evaluation scripts and result files. Check for:
 - Mismatched ground-truth and prediction alignment
 - Zero-division edge cases
 - Results that don't reproduce from the evaluation scripts
+- Class names that imply a different meaning than the source label names or the annotation geometry (instances per image, where they lie)
+- Conversion penalties: when a baseline's native output format differs from the reference format (for example one class per pixel against nested or overlapping instances), pass the references through the baseline's conversion and back, and score them against themselves. A score well below 100 means the conversion penalizes the baseline. Choose the fix on references only, and disclose any rescoring of a held-out set and any earlier look at it.
 
 Run the evaluation if possible and compare its output to the paper's values.
+
+### 7. Reviewer Checklist
+
+Go through the venue's reviewer checklist item by item (reproducibility, dataset contribution, attribution and licenses of data assets, personal data and human subjects, negative societal impact, limitations, AI usage statement) and record where the paper answers each. Compare the disclosed third-party processing of subject data, such as a closed API, with the run records. Reviewers need not read the supplement, so each item needs at least one main-text sentence that points to its supplement section.
+
+Then search the extracted text of both PDFs (`pdftotext`) for:
+- Leftover placeholder text and TODO markers, in the anonymous and the named PDF
+- In the anonymous PDF, author, institution and ethics body names, places, annotator credentials, and repository handles or URLs
 
 ## Step 3: Merge Findings
 
 Merge all findings into one prioritized list:
-- **HIGH** (must fix before submission): incorrect numbers, wrong claims, missing citations
+- **HIGH** (must fix before submission): incorrect numbers, wrong claims, missing citations, leftover placeholders, anonymity leaks, missing ethics statement
 - **MEDIUM** (should address): terminology inconsistencies, stale but close numbers
 - **LOW** (nice to have): minor formatting, optional improvements
 
@@ -170,6 +184,10 @@ Refine any finding that fails these checks.
 ### Unverified Claims
 | .tex location | Claim | Cited paper | Status | Suggestion |
 |--------------|-------|------------|--------|------------|
+
+### Reviewer Checklist
+| Item | Main-text location | Supplement section | Status |
+|------|--------------------|--------------------|--------|
 
 ### Corrected BibTeX Entries
 (Ready-to-paste corrected entries for any that need fixing, each with a comment naming its DBLP or Crossref source)
