@@ -18,21 +18,23 @@ from PIL import Image
 
 matplotlib.use("Agg")
 
-# One visual language: gray is the baseline or raw data, blue is the result being
-# claimed, vermilion marks the second arm or extra pixels. Sizes are CVPR column
-# width (3.35 in) and text width (7 in) with 7 to 8 pt type.
-GRAY, BLUE, ORANGE, GREEN, PURPLE = "0.45", "#0072B2", "#D55E00", "#009E73", "#7851A9"
+# One visual language from references/figures.md: gray is the baseline or raw data,
+# blue is the result being claimed, orange marks the second arm or extra pixels.
+# Sizes are CVPR column width (3.35 in) and text width (7 in) with 8 to 9 pt
+# Arial-compatible type, close to the 9 pt captions.
+GRAY, BLUE, ORANGE, GREEN, PURPLE = "0.45", "#1b76d2", "#dc8969", "#009E73", "#483e8c"
 COLORS = (BLUE, ORANGE, GREEN, PURPLE)
 plt.rcParams.update(
     {
-        "font.family": "DejaVu Sans",
-        "font.size": 8,
-        "axes.titlesize": 8,
+        "font.family": "sans-serif",
+        "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],
+        "font.size": 9,
+        "axes.titlesize": 9,
         "axes.titlelocation": "left",
-        "axes.labelsize": 8,
-        "xtick.labelsize": 7.5,
-        "ytick.labelsize": 7.5,
-        "legend.fontsize": 7.5,
+        "axes.labelsize": 9,
+        "xtick.labelsize": 8,
+        "ytick.labelsize": 8,
+        "legend.fontsize": 8,
         "legend.frameon": False,
         "axes.edgecolor": "0.3",
         "axes.linewidth": 0.6,
@@ -43,12 +45,14 @@ plt.rcParams.update(
         "ytick.major.size": 2.5,
         "xtick.major.width": 0.6,
         "ytick.major.width": 0.6,
-        "grid.color": "0.9",
-        "grid.linewidth": 0.6,
+        "grid.color": "0.8",
+        "grid.linestyle": "--",
+        "grid.linewidth": 0.5,
         "lines.linewidth": 1.5,
         "figure.constrained_layout.use": True,
         "pdf.fonttype": 42,
         "savefig.dpi": 180,
+        "savefig.bbox": "tight",
     }
 )
 
@@ -279,7 +283,7 @@ def draw_grid(ax, rows, columns):
     )
     ax.set_xticks(np.arange(-0.5, len(columns)), minor=True)
     ax.set_yticks(np.arange(-0.5, len(rows)), minor=True)
-    ax.grid(which="minor", color="white", linewidth=1.5)
+    ax.grid(which="minor", color="white", linestyle="-", linewidth=1.5)
     ax.tick_params(which="both", length=0)
     ax.spines[:].set_visible(False)
 
@@ -444,9 +448,9 @@ def pipeline(data):
                 width,
                 0.8,
                 boxstyle="round,pad=0,rounding_size=0.08",
-                facecolor="#F1F6FA",
-                edgecolor=BLUE,
-                linewidth=0.9,
+                facecolor=(*matplotlib.colors.to_rgb(BLUE), 0.1),
+                edgecolor="black",
+                linewidth=0.8,
             )
         )
         ax.text(
@@ -455,7 +459,6 @@ def pipeline(data):
             row["title"],
             ha="center",
             va="center",
-            weight="bold",
         )
         ax.text(
             left + width / 2,
@@ -463,7 +466,7 @@ def pipeline(data):
             row["detail"],
             ha="center",
             va="center",
-            fontsize=7.5,
+            fontsize=8,
             color="0.3",
             linespacing=1.4,
         )
@@ -474,8 +477,8 @@ def pipeline(data):
                 (left - gap + 0.04, 0.45),
                 arrowprops={
                     "arrowstyle": "-|>",
-                    "color": "0.35",
-                    "linewidth": 1,
+                    "color": "black",
+                    "linewidth": 0.8,
                     "mutation_scale": 8,
                     "shrinkA": 0,
                     "shrinkB": 0,

@@ -1,29 +1,40 @@
 ---
 name: paper-write
-description: Write, structure, or revise academic paper sections, keep notation consistent, refine figures and tables (including CVPR presentation), and set up or fix the LaTeX build (TeX distribution, biber vs bibtex, venue templates, compilation). Use when the user says "write the abstract", "structure the methods", "improve this section", "notation consistency", "figure refinement", "paper structure", "setup latex", "biber vs bibtex", "latex compilation error", "install latex packages", "venue template", or "texlive setup".
+description: Write, structure, revise or audit academic paper text, figures and tables against the writing and figure guides, keep notation consistent, handle CVPR presentation, and set up or fix the LaTeX build (TeX distribution, biber vs bibtex, venue templates, compilation). Use when the user says "write the abstract", "structure the methods", "improve this section", "check my paper against the writing guide", "review my figures", "fix this table", "notation consistency", "figure refinement", "paper structure", "setup latex", "biber vs bibtex", "latex compilation error", "install latex packages", "venue template", or "texlive setup".
 ---
 
 # Paper Write: academic paper writing and LaTeX setup
 
-For LaTeX environment setup, biber vs bibtex, venue templates and compilation, follow [references/latex.md](references/latex.md).
+Load the reference the task needs:
 
-For CVPR papers, use the concise guidance, runnable plot templates and copyable LaTeX tables in [references/cvpr.md](references/cvpr.md).
+- [references/writing.md](references/writing.md): text rules for structure, language, formatting, layout, citations, appendix and submission, with upstream rule IDs (G.1, S.2, L.1).
+- [references/figures.md](references/figures.md): fonts, diagrams, plots, tables, captions and float layout.
+- [references/cvpr.md](references/cvpr.md): CVPR rules, first-page teaser, runnable plot templates, copyable LaTeX tables and page budget.
+- [references/latex.md](references/latex.md): TeX setup, biber vs bibtex, venue templates and compilation.
+
+writing.md and figures.md hold only rules adapted from the Zhuang Liu Lab [writing guide](https://github.com/zlab-princeton-internal/writing-guide) and [figure guide](https://github.com/zlab-princeton-internal/figure-guide), each with its resync command. Add Lab Rat rules here or in cvpr.md.
 
 ## Core Principles
 
 1. **Precision over elegance.** Every claim traces to code, data or a cited source.
-2. **Conciseness.** Remove words that don't add information.
+2. **Write for the reader** (G.1). Cut every word that adds no information (L.1).
 
 ## Writing Process
 
 1. **Read first.** Always read the existing section before writing. Before planning a submission, read the venue's official dates page, author guidelines and reviewer checklist, because they fix the deadlines and the statements the paper must contain. Check the dual-submission window before targeting a workshop.
 2. **Identify the claim.** What is this paragraph trying to say?
 3. **Find the evidence.** Where in code/results does this come from?
-4. **Write the text.** State claim, present evidence, interpret.
+4. **Write the text.** State claim, present evidence, interpret. When revising the user's text, follow LLM.1 and tag each before/after suggestion with its rule ID.
 5. **Verify.** Re-read against source to catch any drift, then compile with the project pipeline from [references/latex.md](references/latex.md) Step 5 and fix any error before the next edit.
-6. **Fit the page budget.** Measure free space in the built PDF before cutting, and give each new float a fallback (totals in a sentence, the full table in the supplement).
+6. **Fit the page budget last** (LA.2, SUB.1). Measure free space in the built PDF before cutting, and give each new float a fallback (totals in a sentence, the full table in the supplement).
+
+## Audit a Draft
+
+Follow LLM.3 and LLM.4. Report each violation with its rule ID (or figures.md section), location and a concrete fix, highest reader impact first. Numbers, citation metadata, code-vs-paper and anonymity checks belong to [paper-check](../paper-check/SKILL.md).
 
 ## Section-Specific Guidance
+
+These add to writing.md.
 
 ### Abstract
 
@@ -34,12 +45,7 @@ For CVPR papers, use the concise guidance, runnable plot templates and copyable 
 
 ### Introduction
 
-Adapt this outline to the paper and venue rather than enforcing a fixed paragraph count.
-
-- Paragraph 1: The research question and why it matters, with only a few lines of domain context. Move downstream applications to future work so the opening does not claim what was not tested.
-- Paragraph 2: Why existing approaches are insufficient (gap)
-- Paragraph 3: Your approach and why it addresses the gap
-- Paragraph 4: Contributions list (concrete, falsifiable claims)
+- Open with the research question and why it matters, with only a few lines of domain context. Move downstream applications to future work so the opening does not claim what was not tested.
 - Each contribution must map to a section that provides evidence
 - List a dataset as a contribution only when its public release by the camera-ready deadline is certain, since reviewers tie the claim to availability. Otherwise describe it fully in Experiments without claiming it.
 - After adding motivation, reread the title, abstract, first paragraph and closing sentence and confirm they still state the same finding.
@@ -49,7 +55,6 @@ Adapt this outline to the paper and venue rather than enforcing a fixed paragrap
 - Organize by theme/approach, not chronologically
 - For each group: what they do, what's missing, how your work differs
 - Be fair: acknowledge strengths of prior work, don't strawman
-- End each paragraph with how your work addresses the limitation
 
 ### Methods
 
@@ -66,12 +71,10 @@ Adapt this outline to the paper and venue rather than enforcing a fixed paragrap
 - Human subjects and personal data: name the approving body and the consent or waiver (anonymized for review), and say what subject data was sent to any third-party service such as a closed API.
 - Metrics: define formally, explain why these metrics
 - Baselines: justify selection, ensure fair comparison. Name a closed API model by the identifier and call date in the saved run records, not the provider's current documentation, which changes.
-- Results table: highlight best results within comparable settings, include std dev or CI if available
 - Ablations: one factor at a time, clearly show contribution of each component
 
 ### Conclusion
 
-- Summarize contributions (not the entire paper)
 - State limitations honestly, then future work and negative societal impact, and end with the take-home sentence
 - Future work: specific and feasible, not vague. Name each downstream application here, say plainly that it was not tested and why the reported metric does not measure it.
 
@@ -90,7 +93,9 @@ Common pitfalls:
 - Defining $N$ as dataset size in methods but using $n$ in experiments
 - Inconsistent subscript conventions (e.g., $f_i$ vs $f(i)$)
 
-## Figure Refinement Methodology
+## Figures and Tables
+
+Style comes from figures.md. This methodology keeps revisions faithful to the data.
 
 ### 1. Specification Capture
 
@@ -113,13 +118,13 @@ Constraints for Figure N:
 - [ADD] Error bars from std_results.json
 ```
 
-### 3. Variant Generation
+### 3. Table Content
 
-When exploring design alternatives:
-
-- Generate 2-3 variants side by side when feasible
-- Each variant changes ONE visual aspect
-- Let the user compare and choose, don't pick for them
+- Generate every cell from a results file, never from copied literals. Give display labels one owner (a label map) applied before formatting. Before and after any table edit, diff the displayed numbers and provenance and keep both identical.
+- Refining figures.md Tables: bold declared numeric winners within comparable settings, including ties. A row-wise comparison (such as per-class results) bolds within rows and says so in the caption. Mark a selected configuration separately. If exposure differs, disclose it and call maxima descriptive. Include std dev or CI when available.
+- Use short row labels, grouped column headers, explicit units and one precision per column. Prefer thin rules to repeated group-heading rows. Timing captions state hardware and batch size.
+- Drop columns that are constant or bookkeeping (status, checkpoint) and state constants in the caption. Name the actual input source, such as the detector that produced the boxes, never internal run codes. Spell out cryptic abbreviated headers.
+- Merge related ablations only while every panel stays legible.
 
 ### 4. Visual Verification
 
@@ -140,4 +145,3 @@ When writing paper text:
 - Reserve space for a pending fact, such as the ethics approval, with a clearly marked placeholder macro of the expected final length
 - Update the AI usage statement whenever tool use expands, for example to literature search, translation or data auditing
 - Flag any notation inconsistencies found during writing
-- Suggest specific improvements with before/after comparisons

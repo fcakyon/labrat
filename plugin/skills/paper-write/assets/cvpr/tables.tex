@@ -1,6 +1,10 @@
 \documentclass[10pt,twocolumn,letterpaper]{article}
 \usepackage[pagenumbers]{cvpr}
-\usepackage{booktabs,amssymb}
+\usepackage{array,booktabs,amssymb}
+% Table commands from references/figures.md.
+\newcolumntype{x}[1]{>{\centering\arraybackslash}p{#1pt}}
+\newcommand{\tablestyle}[2]{\setlength{\tabcolsep}{#1}%
+  \renewcommand{\arraystretch}{#2}\centering\footnotesize}
 \usepackage[hidelinks]{hyperref}
 % Keep gallery float pages compact. Copy the individual table snippets into papers.
 \makeatletter

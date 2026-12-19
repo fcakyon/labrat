@@ -190,7 +190,7 @@ Refine any finding that fails these checks.
 |------|--------------------|--------------------|--------|
 
 ### Corrected BibTeX Entries
-(Ready-to-paste corrected entries for any that need fixing, each with a comment naming its DBLP or Crossref source)
+(Ready-to-paste corrected entries for any that need fixing, with metadata from DBLP or Crossref and formatting per C.6 in [paper-write's writing guide](../paper-write/references/writing.md), each with a comment naming its DBLP or Crossref source)
 
 ### Verified Claims
 (Claims checked and correct)
