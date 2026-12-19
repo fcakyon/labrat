@@ -1,14 +1,16 @@
 % Illustrative values only. Replace from verified experiment records.
 \begin{table}[!htbp]
-\centering\small
-\begin{tabular}{lrrr}
+\tablestyle{5pt}{1.1}
+\begin{tabular}{lx{40}x{40}x{40}}
 \toprule
-Class & Instances & Baseline F1 $\uparrow$ & Treatment F1 $\uparrow$ \\
+& & \multicolumn{2}{c}{F1 $\uparrow$} \\
+\cmidrule(lr){3-4}
+class & instances & baseline & treatment \\
 \midrule
-Structure A & 120 & 76.2 & \textbf{78.0} \\
-Structure B & 82 & \textbf{72.1} & 71.8 \\
-Thin artifact & 31 & 42.0 & \textbf{48.3} \\
-Rare class & 3 & 0.0 & \textbf{12.5} \\
+structure A & 120 & 76.2 & \textbf{78.0} \\
+structure B & 82 & \textbf{72.1} & 71.8 \\
+thin artifact & 31 & 42.0 & \textbf{48.3} \\
+rare class & 3 & 0.0 & \textbf{12.5} \\
 \bottomrule
 \end{tabular}
 \caption{Per-class support. Illustrative instance counts and percentages. Bold compares models within a row. Low-support classes remain visible without a reliability claim.}

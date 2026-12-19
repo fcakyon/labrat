@@ -33,13 +33,11 @@ Use these patterns with the paper's current author kit. Build instructions are i
 
 ## Tables
 
-- Prefer thin rules to repeated group-heading rows. Use short row labels, grouped column headers, explicit units and consistent precision. Timing captions state hardware and batch size. Drop columns that are constant or bookkeeping (status, checkpoint) and state constants in the caption. Name the actual input source, such as the detector that produced the boxes, never internal run codes. Spell out abbreviated headers (Truncated, not Trunc.).
-- Bold declared numeric winners within comparable settings, including ties. Mark a selected configuration separately. If exposure differs, disclose it and call maxima descriptive.
-- Generate every cell from a results file, never from copied literals. Give display labels one owner (a label map) applied before formatting. Merge related ablations only while every panel stays legible. Before and after any table edit, diff the displayed numbers and provenance and keep both identical.
+Follow the style in [figures.md](figures.md) and the table content rules in [SKILL.md](../SKILL.md).
 
 ### Copy a table layout
 
-Use [tables.tex](../assets/cvpr/tables.tex) to render the gallery with the current author kit, `booktabs` and `amssymb`. Copy individual snippets into the paper, not the gallery driver. All values are illustrative.
+Use [tables.tex](../assets/cvpr/tables.tex) to render the gallery with the current author kit, `booktabs`, `amssymb` and the figures.md table commands (`x`, `\tablestyle`). Copy those commands and individual snippets into the paper, not the gallery driver. All values are illustrative.
 
 - [Mixed directions](../assets/cvpr/tables/mixed-metrics.tex): AP ↑, latency ↓, selected-design symbol and numeric winners.
 - [Grouped columns](../assets/cvpr/tables/grouped-columns.tex): task headers with `\multicolumn` and `\cmidrule`.
@@ -76,13 +74,13 @@ uv run assets/cvpr/plots.py --data results.json --plot paired_intervals --output
 
 - `--demo` writes illustrative JSON, synthetic masks, individual PDFs/PNGs and both galleries. Only demo mode stamps the figures.
 - Real JSON needs only the selected function's keys. Qualitative paths are relative to that JSON. Replace demo values with verified records and retain actual missingness and interval definitions.
-- Gray marks baselines or raw runs, blue the treatment, vermilion the second arm or extra pixels. Use marker fill and direct labels as well as color.
+- The plots.py defaults follow figures.md, sized against CVPR's 9 pt captions. Gray marks baselines or raw runs, blue the treatment, orange the second arm or extra pixels. Use marker fill and direct labels as well as color.
 - Inspect at final column or full width. Separate crowded end labels or use a legend. The gallery preserves relative figure sizes. The plotter preserves supplied intervals and performs no statistical tests.
 
 ## Main paper and supplement
 
 - Keep headline evidence, essential controls and material limitations in the main paper. Move detailed sweeps, redundant plots and supporting diagnostics with explicit references. Preserve the implication of negative results.
-- Cut repetition before shrinking fonts. Do not change margins to fit. Check the year's restrictions on supplementary results.
+- Use the venue's name for the supplement, which overrides writing.md AP.8. Cut repetition before shrinking fonts. Do not change margins to fit. Check the year's restrictions on supplementary results.
 - Flush floats before counting main pages. For a combined document using `hyperref`, adapt this boundary and numbering pattern. Reuse the existing bibliography pipeline at the indicated point.
 
 ```latex

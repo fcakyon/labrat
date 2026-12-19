@@ -55,7 +55,7 @@ For each experiment in the paper:
 
 A research README must include:
 
-1. **Title + one-line description**
+1. **Title, authors, institutions + one-line description**
 2. **Paper link** (arXiv, venue page)
 3. **Visual** (architecture diagram, key result figure, or demo GIF)
 4. **Installation** (step-by-step, tested on clean environment)
@@ -63,7 +63,7 @@ A research README must include:
 6. **Training** (full reproduction commands)
 7. **Evaluation** (reproduce paper numbers)
 8. **Model zoo / checkpoints** (download links with expected metrics)
-9. **Citation** (BibTeX block)
+9. **Citation** (BibTeX block, plus the venue after acceptance) and acknowledgement
 10. **License**
 
 ## Step 5: Code Cleanup
