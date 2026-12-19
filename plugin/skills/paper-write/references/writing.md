@@ -160,7 +160,7 @@ Help the work reach readers without hype (G.1). When the paper goes public, offe
 % Paragraph titles: bold, inline, with a small space before
 \renewcommand{\paragraph}[1]{\vspace{1.25mm}\noindent\textbf{#1}}
 
-% Author comments; change \commentstrue to \commentsfalse to hide all of them
+% Author comments. Change \commentstrue to \commentsfalse to hide all of them
 \newif\ifcomments \commentstrue
 \newcommand{\ab}[1]{\ifcomments{\color{orange}[AB: #1]}\fi}
 ```

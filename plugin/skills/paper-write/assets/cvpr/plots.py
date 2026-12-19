@@ -53,6 +53,7 @@ plt.rcParams.update(
         "pdf.fonttype": 42,
         "savefig.dpi": 180,
         "savefig.bbox": "tight",
+        "savefig.pad_inches": 0.01,
     }
 )
 
@@ -147,7 +148,7 @@ def draw_intervals(ax, row):
         row (dict): Labels, point, low, high and axis title.
     """
     y = np.arange(len(row["labels"]))
-    ax.axvline(0, color="0.4", linewidth=0.8, ls="--")
+    ax.axvline(0, color="0.4", linewidth=0.8)
     ax.hlines(y, row["low"], row["high"], color=BLUE, linewidth=1.8)
     ax.scatter(
         row["point"],

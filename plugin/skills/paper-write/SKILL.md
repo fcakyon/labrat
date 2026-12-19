@@ -140,6 +140,7 @@ After generating any figure, ALWAYS:
 When writing paper text:
 
 - Provide LaTeX-ready output that matches the paper's existing style
+- When adding writing.md's Useful LaTeX commands, set the link colors with `\hypersetup` if the kit already loads `hyperref`, to avoid an option clash
 - Include comments for any claim that needs verification: `% TODO: verify this number`
 - Define identifying phrases (institution, ethics body, annotator credentials, tools tied to an employer) once as macros behind an anonymity switch with neutral review-mode text, never inside generated files. Annotator credentials and small institutions can identify authors.
 - Reserve space for a pending fact, such as the ethics approval, with a clearly marked placeholder macro of the expected final length

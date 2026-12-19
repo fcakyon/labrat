@@ -80,7 +80,7 @@ uv run assets/cvpr/plots.py --data results.json --plot paired_intervals --output
 ## Main paper and supplement
 
 - Keep headline evidence, essential controls and material limitations in the main paper. Move detailed sweeps, redundant plots and supporting diagnostics with explicit references. Preserve the implication of negative results.
-- Cut repetition before shrinking fonts. Do not change margins to fit. Check the year's restrictions on supplementary results.
+- Use the venue's name for the supplement, which overrides writing.md AP.8. Cut repetition before shrinking fonts. Do not change margins to fit. Check the year's restrictions on supplementary results.
 - Flush floats before counting main pages. For a combined document using `hyperref`, adapt this boundary and numbering pattern. Reuse the existing bibliography pipeline at the indicated point.
 
 ```latex
